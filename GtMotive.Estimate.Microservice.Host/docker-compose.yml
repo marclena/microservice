@@ -1,0 +1,29 @@
+﻿services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        PersonalAccessToken: ${PersonalAccessToken}
+
+    ports:
+      - "8080:80"
+
+    environment:
+      MongoDbSettings__ConnectionString: mongodb://mongo:27017
+      MongoDbSettings__MongoDbDatabaseName: Renting
+
+    depends_on:
+      - mongo
+
+  mongo:
+    image: mongo:7
+
+    ports:
+      - "27017:27017"
+
+    volumes:
+      - mongo-data:/data/db
+
+volumes:
+  mongo-data:
